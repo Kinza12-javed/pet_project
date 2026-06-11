@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>VitalPaw OS - Grooming Station</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/js/core-api.js"></script>
+</head>
+<body class="bg-slate-50 flex min-h-screen font-sans">
+
+    <div class="w-64 bg-slate-900 text-white flex flex-col p-4 border-r border-slate-800">
+        <div class="flex items-center gap-3 px-2 py-4 border-b border-slate-800 mb-6">
+            <div class="bg-emerald-500 p-2 rounded-xl">
+                <i class="fa-solid fa-paw text-xl text-white"></i>
+            </div>
+            <span class="font-bold text-lg tracking-wide">VitalPaw OS</span>
+        </div>
+        <nav class="space-y-2 flex-1">
+            <a href="/dashboard" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i> Main Dashboard
+            </a>
+            <a href="/registration" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-address-card w-5 text-center"></i> Registration
+            </a>
+            <a href="/grooming" class="flex items-center gap-4 px-3 py-3 rounded-xl bg-emerald-600 text-white font-medium shadow-md shadow-emerald-900/20">
+                <i class="fa-solid fa-scissors w-5 text-center"></i> Grooming
+            </a>
+            <a href="/veterinary" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-user-doctor w-5 text-center"></i> Veterinary
+            </a>
+            <a href="/billingdaycare" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-wallet w-5 text-center"></i> Billing & Daycare
+            </a>
+        </nav>
+        <div class="text-[10px] text-slate-500 font-mono text-center pt-4 border-t border-slate-800">
+            V1.0.0 - OS Core Simulation
+        </div>
+    </div>
+
+    <div class="flex-1 p-8 grid grid-cols-12 gap-8 overflow-y-auto">
+        
+        <div class="col-span-8 space-y-6">
+            
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+                <h3 class="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-square-plus text-emerald-600"></i> Request Grooming Execution
+                </h3>
+                <form id="groomingForm" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 font-mono">Pet Target Identity</label>
+                        <input type="text" id="gPetName" required placeholder="e.g., Max" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:bg-white text-sm transition">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 font-mono">Select Service Elements (Fixed Weights)</label>
+                        <div class="grid grid-cols-2 gap-3 text-xs font-mono">
+                            <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                                <input type="checkbox" name="services" value="Nail Trim" class="w-4 h-4 accent-emerald-600"> 
+                                <span>Nail Trim <strong class="text-rose-600 font-bold">(3s)</strong></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                                <input type="checkbox" name="services" value="Ear Clean" class="w-4 h-4 accent-emerald-600"> 
+                                <span>Ear Clean <strong class="text-rose-600 font-bold">(3s)</strong></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                                <input type="checkbox" name="services" value="Haircut" class="w-4 h-4 accent-emerald-600"> 
+                                <span>Haircut <strong class="text-rose-600 font-bold">(4s)</strong></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                                <input type="checkbox" name="services" value="Bath" class="w-4 h-4 accent-emerald-600"> 
+                                <span>Bath <strong class="text-rose-600 font-bold">(5s)</strong></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-sm font-bold transition cursor-pointer">
+                        Enqueue onto FCFS Register
+                    </button>
+                </form>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-clock text-slate-500"></i> Live Waiting List (FCFS Sequencing)
+                    </h3>
+                    <span class="text-[10px] bg-amber-50 text-amber-700 font-mono font-bold px-2 py-0.5 rounded border border-amber-100">Ready Pipeline</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-100 text-slate-400 text-xs font-mono pb-2">
+                                <th class="pb-2.5">Pet Name</th>
+                                <th class="pb-2.5">Selected Sub-Services Matrix</th>
+                                <th class="pb-2.5 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="waitingLineBody" class="divide-y divide-slate-100 font-medium text-slate-700">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-span-4 space-y-6">
+            
+            <div class="bg-slate-950 text-slate-100 p-6 rounded-2xl border border-slate-800 shadow-md">
+                <div class="flex justify-between items-center border-b border-slate-800/60 pb-3 mb-4">
+                    <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-microchip text-amber-400"></i> In-Progress Station
+                    </h3>
+                    <span class="text-[9px] bg-emerald-950 text-emerald-400 font-mono px-2 py-0.5 rounded font-bold uppercase tracking-wider">SJF Engine Core</span>
+                </div>
+                
+                <div id="activeStationBox" class="py-6 font-mono text-center text-xs text-slate-500 border border-dashed border-slate-800 rounded-xl">
+                    <i class="fa-solid fa-terminal block text-xl mb-2 text-slate-700"></i>
+                    Station Idle.<br>Dispatch a pet using the 'Done' button.
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+                <h3 class="font-bold text-slate-400 text-xs uppercase tracking-wider font-mono mb-3 flex items-center gap-1.5">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Department Archives
+                </h3>
+                <div id="archiveGroomLogs" class="space-y-2 max-h-52 overflow-y-auto pr-1">
+                    </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const form = document.getElementById('groomingForm');
+        const waitingBody = document.getElementById('waitingLineBody');
+        const stationBox = document.getElementById('activeStationBox');
+        const archiveLogs = document.getElementById('archiveGroomLogs');
+
+        // Form handler submission mapping data object criteria
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            let petName = document.getElementById('gPetName').value;
+            let checkedBoxes = Array.from(document.querySelectorAll('input[name="services"]:checked')).map(cb => cb.value);
+            
+            if(!checkedBoxes.length) {
+                alert('Please check at least one sub-service matrix item before submission!');
+                return;
+            }
+
+            try {
+                await PetCareAPI.addGroomingTask(petName, checkedBoxes.join(','));
+                form.reset();
+                await syncGroomingLayout();
+            } catch (err) {
+                console.error("Failed to add grooming task", err);
+                alert("Error connecting to backend");
+            }
+        });
+
+        async function syncGroomingLayout() {
+            try {
+                // Fetch active lines in chronological FCFS entry paths
+                const pendingTasks = await PetCareAPI.getGroomingPending();
+                waitingBody.innerHTML = '';
+                if(pendingTasks.length === 0) {
+                    waitingBody.innerHTML = `<tr><td colspan="3" class="py-4 text-center text-slate-400 text-xs">No pending grooming tasks.</td></tr>`;
+                }
+                pendingTasks.forEach((item) => {
+                    let servicesList = item.selectedServices.split(',');
+                    let row = document.createElement('tr');
+                    row.className = "hover:bg-slate-50/50 transition";
+                    row.innerHTML = `
+                        <td class="py-3 font-bold text-slate-800">${item.petName}</td>
+                        <td class="py-3"><span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-xs font-mono font-semibold">${servicesList.join(', ')}</span></td>
+                        <td class="py-3 text-right">
+                            <button onclick="triggerSJFSimulation(${item.id}, '${item.petName}', '${item.selectedServices}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs cursor-pointer">Done</button>
+                        </td>`;
+                    waitingBody.appendChild(row);
+                });
+
+                // Fetch Historical Archives View
+                const completedTasks = await PetCareAPI.getGroomingCompleted();
+                archiveLogs.innerHTML = '';
+                if(completedTasks.length === 0) {
+                    archiveLogs.innerHTML = `<p class="text-center text-[11px] text-slate-400 italic py-4 font-mono">No completed archives recorded yet.</p>`;
+                }
+                completedTasks.forEach((log) => {
+                    let servicesList = log.selectedServices.split(',');
+                    let box = document.createElement('div');
+                    box.className = "flex justify-between items-center p-2.5 bg-slate-50 border border-slate-100 rounded-xl text-xs";
+                    box.innerHTML = `<div><p class="font-bold text-slate-800">${log.petName}</p><span class="text-[10px] text-slate-400 font-mono">${servicesList.join(', ')}</span></div><span class="text-[10px] bg-blue-50 text-blue-600 border border-blue-100 px-2 font-mono font-bold py-0.5 rounded-sm">Clean ✓</span>`;
+                    archiveLogs.appendChild(box);
+                });
+            } catch(e) {
+                console.error("Failed to load grooming queues", e);
+            }
+        }
+
+        // CRITICAL MULTI-TRIGGER EXECUTION ACCORDING TO SHORTEST JOB FIRST RULE
+        async function triggerSJFSimulation(id, petName, selectedServices) {
+            try {
+                // Mark as processing on the backend
+                await PetCareAPI.startGrooming(id);
+                await syncGroomingLayout();
+
+                // Set fixed mapping reference time bounds
+                let costWeights = {'Nail Trim': 3, 'Ear Clean': 3, 'Haircut': 4, 'Bath': 5};
+                
+                let services = selectedServices.split(',');
+                // MAP & SORT VIA CRITICAL SJF RULE (Lower Time Element Takes Array Priority)
+                let sortedTasks = services.map(srv => {
+                    let trimmed = srv.trim();
+                    return { name: trimmed, duration: costWeights[trimmed] || 3 };
+                }).sort((a, b) => a.duration - b.duration);
+
+                executeSequentialTimers(id, petName, sortedTasks, services);
+            } catch (err) {
+                console.error(err);
+                alert("Failed to start processing on backend");
+            }
+        }
+
+        function executeSequentialTimers(id, name, tasks, originalServices) {
+            if(tasks.length === 0) {
+                // All sub-timers run down completely to zero, mark as complete on backend
+                PetCareAPI.completeGrooming(id).then(() => {
+                    stationBox.innerHTML = `
+                        <div class="text-center py-4 text-emerald-400 animate-bounce">
+                            <i class="fa-solid fa-circle-check text-2xl mb-1"></i>
+                            <p class="font-bold font-mono text-sm">${name} Complete!</p>
+                        </div>`;
+                    
+                    setTimeout(() => {
+                        stationBox.innerHTML = `
+                            <i class="fa-solid fa-terminal block text-xl mb-2 text-slate-700"></i>
+                            Station Idle.<br>Dispatch a pet using the 'Done' button.`;
+                    }, 2000);
+
+                    syncGroomingLayout();
+                }).catch(err => {
+                    console.error(err);
+                });
+                return;
+            }
+
+            // Pull first index from sorted shortest array pipeline sequence
+            let currentActiveJob = tasks[0];
+            let secondsRemaining = currentActiveJob.duration;
+
+            function refreshTimerUI() {
+                stationBox.innerHTML = `
+                    <div class="text-left space-y-3">
+                        <div class="flex justify-between text-slate-400 text-xs border-b border-slate-800 pb-1.5 font-bold">
+                            <span>Processing: <strong class="text-white">${name}</strong></span>
+                            <span class="text-amber-400 animate-pulse">Running...</span>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 text-center">
+                            <span class="text-3xl font-black text-rose-500 tracking-wider">${secondsRemaining}s</span>
+                            <p class="text-[11px] text-slate-400 mt-1 uppercase tracking-widest font-bold">${currentActiveJob.name}</p>
+                        </div>
+                        <div class="space-y-1 pt-1 text-[11px]">
+                            <p class="text-slate-500 font-bold uppercase">Up Next in SJF Line:</p>
+                            ${tasks.slice(1).map(tk => `<div class="text-slate-400 bg-slate-900/40 px-2 py-1 rounded border border-slate-900 flex justify-between"><span>➔ ${tk.name}</span><span>${tk.duration}s</span></div>`).join('') || '<span class="text-slate-600 italic">No remaining pipeline shifts</span>'}
+                        </div>
+                    </div>`;
+            }
+
+            refreshTimerUI();
+
+            let activeCountdown = setInterval(() => {
+                secondsRemaining--;
+                if(secondsRemaining <= 0) {
+                    clearInterval(activeCountdown);
+                    tasks.shift();
+                    executeSequentialTimers(id, name, tasks, originalServices);
+                } else {
+                    refreshTimerUI();
+                }
+            }, 1000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            syncGroomingLayout();
+        });
+    </script>
+</body>
+</html>

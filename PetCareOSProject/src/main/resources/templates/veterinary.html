@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>VitalPaw OS - Veterinary Triage</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/js/core-api.js"></script>
+</head>
+<body class="bg-slate-50 flex min-h-screen font-sans">
+
+    <div class="w-64 bg-slate-900 text-white flex flex-col p-4 border-r border-slate-800">
+        <div class="flex items-center gap-3 px-2 py-4 border-b border-slate-800 mb-6">
+            <div class="bg-emerald-500 p-2 rounded-xl">
+                <i class="fa-solid fa-paw text-xl text-white"></i>
+            </div>
+            <span class="font-bold text-lg tracking-wide">VitalPaw OS</span>
+        </div>
+        <nav class="space-y-2 flex-1">
+            <a href="/dashboard" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i> Main Dashboard
+            </a>
+            <a href="/registration" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-address-card w-5 text-center"></i> Registration
+            </a>
+            <a href="/grooming" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-scissors w-5 text-center"></i> Grooming
+            </a>
+            <a href="/veterinary" class="flex items-center gap-4 px-3 py-3 rounded-xl bg-emerald-600 text-white font-medium shadow-md shadow-emerald-900/20">
+                <i class="fa-solid fa-user-doctor w-5 text-center"></i> Veterinary
+            </a>
+            <a href="/billingdaycare" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-wallet w-5 text-center"></i> Billing & Daycare
+            </a>
+        </nav>
+        <div class="text-[10px] text-slate-500 font-mono text-center pt-4 border-t border-slate-800">
+            V1.0.0 - OS Core Simulation
+        </div>
+    </div>
+
+    <div class="flex-1 p-8 overflow-y-auto">
+        
+        <div class="flex justify-between items-center mb-8 bg-white p-3 rounded-2xl border border-slate-200/60 shadow-xs">
+            <div class="flex gap-2">
+                <button id="tabDoctorBtn" onclick="switchVetSection('DOCTOR')" class="flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-900 text-white shadow-xs">
+                    <i class="fa-solid fa-user-doctor"></i> Doctor Consulting Row
+                </button>
+                <button id="tabMedicineBtn" onclick="switchVetSection('MEDICINE')" class="flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200">
+                    <i class="fa-solid fa-capsules"></i> Medicine Pharmacy Dispensing
+                </button>
+            </div>
+            <div class="bg-amber-900 text-amber-300 font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg border border-amber-800">
+                Priority Preemption Scheduler Active
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs h-fit">
+                <h3 id="formTitleText" class="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-notes-medical text-emerald-600"></i> Doctor Triage Check-In
+                </h3>
+                
+                <form id="vetPriorityForm" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 font-mono">Pet Name</label>
+                        <input type="text" id="vPetName" required placeholder="e.g., Rocky" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:bg-white text-sm transition">
+                    </div>
+
+                    <div id="dynamicTargetField">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 font-mono">Assigned Symptoms / Diagnosis</label>
+                        <input type="text" id="vMetaField" required placeholder="e.g., Routine Checkup" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:bg-white text-sm transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 font-mono">Triage Condition Level</label>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <label class="flex items-center justify-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition font-semibold text-slate-700">
+                                <input type="radio" name="condition" value="NORMAL" checked class="w-4 h-4 accent-emerald-600">
+                                <span>Normal <span class="text-xs text-slate-400 font-mono">(P-2)</span></span>
+                            </label>
+                            <label class="flex items-center justify-center gap-2 p-3 border border-rose-200 bg-rose-50/20 rounded-xl cursor-pointer hover:bg-rose-50 transition font-bold text-rose-700">
+                                <input type="radio" name="condition" value="EMERGENCY" class="w-4 h-4 accent-rose-600">
+                                <span>Emergency <span class="text-xs text-rose-500 font-mono">(P-1)</span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-sm font-bold transition cursor-pointer">
+                        Deploy onto Priority Queue
+                    </button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="tableTitleText" class="font-bold text-slate-900 text-base flex items-center gap-2">
+                        <i class="fa-solid fa-heart-pulse text-slate-500"></i> Active Consultations (Priority sorted)
+                    </h3>
+                    <span class="text-[10px] bg-indigo-50 text-indigo-700 font-mono font-bold px-2 py-0.5 rounded border border-indigo-100">Live OS Buffer</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-900 text-slate-300 text-[11px] uppercase tracking-wider font-mono">
+                            <tr>
+                                <th class="p-3 rounded-l-lg">Triage</th>
+                                <th class="p-3">Pet Name</th>
+                                <th id="tableDynamicHead" class="p-3">Diagnosis</th>
+                                <th class="p-3">Status</th>
+                                <th class="p-3 text-right rounded-r-lg">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vetQueueTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 'DOCTOR'; 
+
+        const form = document.getElementById('vetPriorityForm');
+        const tableBody = document.getElementById('vetQueueTableBody');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            let petName = document.getElementById('vPetName').value;
+            let metaData = document.getElementById('vMetaField').value;
+            let condition = document.querySelector('input[name="condition"]:checked').value;
+
+            try {
+                // checkInVet(petName, ownerName, taskType, checkInType)
+                // We pass metaData as ownerName to store symptoms/prescriptions in DB
+                await PetCareAPI.checkInVet(petName, metaData, currentSection, condition);
+                form.reset();
+                await renderVetDashboard();
+            } catch (err) {
+                console.error("Failed to check in vet task", err);
+                alert("Error connecting to backend");
+            }
+        });
+
+        function switchVetSection(section) {
+            currentSection = section;
+            
+            const docBtn = document.getElementById('tabDoctorBtn');
+            const medBtn = document.getElementById('tabMedicineBtn');
+            const formTitle = document.getElementById('formTitleText');
+            const tableTitle = document.getElementById('tableTitleText');
+            const dynamicHead = document.getElementById('tableDynamicHead');
+            const dynamicLabel = document.querySelector('#dynamicTargetField label');
+            const dynamicInput = document.getElementById('vMetaField');
+
+            if(section === 'DOCTOR') {
+                docBtn.className = "flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-900 text-white shadow-xs";
+                medBtn.className = "flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200";
+                
+                formTitle.innerHTML = `<i class="fa-solid fa-notes-medical text-emerald-600"></i> Doctor Triage Check-In`;
+                tableTitle.innerHTML = `<i class="fa-solid fa-heart-pulse text-slate-500"></i> Active Consultations (Priority sorted)`;
+                dynamicHead.innerText = "Diagnosis";
+                dynamicLabel.innerText = "Assigned Symptoms / Diagnosis";
+                dynamicInput.placeholder = "e.g., Routine Checkup";
+            } else {
+                medBtn.className = "flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-900 text-white shadow-xs";
+                docBtn.className = "flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200";
+                
+                formTitle.innerHTML = `<i class="fa-solid fa-prescription text-purple-600"></i> Pharmacy Invoice Check-In`;
+                tableTitle.innerHTML = `<i class="fa-solid fa-pills text-slate-500"></i> Medicine Counter Line (Priority sorted)`;
+                dynamicHead.innerText = "Prescription";
+                dynamicLabel.innerText = "Required Medications";
+                dynamicInput.placeholder = "e.g., Amoxicillin 50mg Syrup";
+            }
+            form.reset();
+            renderVetDashboard();
+        }
+
+        async function renderVetDashboard() {
+            tableBody.innerHTML = '';
+            try {
+                const targetArray = await PetCareAPI.getVetQueue(currentSection);
+
+                if(targetArray.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-slate-400 font-mono text-xs italic"><i class="fa-solid fa-folder-open block text-lg mb-1.5 text-slate-300"></i> No patients registered in this priority block.</td></tr>`;
+                    return;
+                }
+
+                targetArray.forEach((item) => {
+                    let badgeClass = (item.checkInType === 'EMERGENCY') 
+                        ? "bg-rose-100 text-rose-700 border-rose-200 animate-pulse font-black" 
+                        : "bg-slate-100 text-slate-600 border-slate-200 font-normal";
+
+                    let statusBadgeColor = "bg-amber-50 text-amber-700 border-amber-200";
+                    if(item.status === 'WITH_DOCTOR' || item.status === 'WITH DOCTOR' || item.status === 'Dispensed Complete' || item.status === 'DISPENSING_COMPLETE') {
+                        statusBadgeColor = "bg-emerald-50 text-emerald-700 border-emerald-200";
+                    }
+
+                    let displayStatus = item.status;
+                    if (item.status === 'WITH_DOCTOR') displayStatus = 'With Doctor';
+                    if (item.status === 'DISPENSING') displayStatus = 'Dispensing';
+
+                    let row = document.createElement('tr');
+                    row.className = "hover:bg-slate-50/60 transition";
+                    row.innerHTML = `
+                        <td class="p-3">
+                            <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md border ${badgeClass}">
+                                ${item.checkInType}
+                            </span>
+                        </td>
+                        <td class="p-3 font-bold text-slate-800">${item.petName}</td>
+                        <td class="p-3 text-slate-500 text-xs font-mono">${item.ownerName}</td>
+                        <td class="p-3">
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded border ${statusBadgeColor}">
+                                ${displayStatus}
+                            </span>
+                        </td>
+                        <td class="p-3 text-right">
+                            ${getStatusActionButtonMarkup(item.id, item.status)}
+                        </td>`;
+                    tableBody.appendChild(row);
+                });
+            } catch (err) {
+                console.error("Failed to load vet queue", err);
+            }
+        }
+
+        function getStatusActionButtonMarkup(id, currentStatus) {
+            if(currentSection === 'DOCTOR') {
+                if(currentStatus === 'WAITING' || currentStatus === 'Waiting') {
+                    return `<button onclick="updatePatientStatus(${id}, 'WITH_DOCTOR')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer shadow-xs">Call In</button>`;
+                } else {
+                    return `<button onclick="dischargePatient(${id})" class="bg-slate-800 hover:bg-slate-950 text-white px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer shadow-xs"><i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Release</button>`;
+                }
+            } else {
+                if(currentStatus === 'WAITING' || currentStatus === 'Waiting' || currentStatus === 'DISPENSING' || currentStatus === 'Dispensing') {
+                    return `<button onclick="updatePatientStatus(${id}, 'DISPENSING_COMPLETE')" class="bg-purple-600 hover:bg-purple-700 text-white px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer shadow-xs">Dispense</button>`;
+                } else {
+                    return `<button onclick="dischargePatient(${id})" class="bg-slate-800 hover:bg-slate-950 text-white px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer shadow-xs"><i class="fa-solid fa-box text-purple-400 mr-1"></i> Archive</button>`;
+                }
+            }
+        }
+
+        async function updatePatientStatus(id, newStatus) {
+            try {
+                await PetCareAPI.updateVetStatus(id, newStatus);
+                await renderVetDashboard();
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function dischargePatient(id) {
+            try {
+                await PetCareAPI.updateVetStatus(id, 'COMPLETED');
+                await renderVetDashboard();
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderVetDashboard();
+        });
+    </script>
+</body>
+</html>

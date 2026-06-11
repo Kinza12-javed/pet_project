@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PetCare Engine - Registration</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 flex min-h-screen">
+
+    <div class="w-64 bg-slate-900 text-white flex flex-col p-4 border-r border-slate-800">
+        <div class="flex items-center gap-3 px-2 py-4 border-b border-slate-800 mb-6">
+            <div class="bg-emerald-500 p-2 rounded-xl">
+                <i class="fa-solid fa-paw text-xl text-white"></i>
+            </div>
+            <span class="font-bold text-lg tracking-wide">VitalPaw OS</span>
+        </div>
+        <nav class="space-y-2 flex-1">
+            <a href="/dashboard" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i> Main Dashboard
+            </a>
+            <a href="/registration" class="flex items-center gap-4 px-3 py-3 rounded-xl bg-emerald-600 text-white font-medium shadow-md shadow-emerald-900/20">
+                <i class="fa-solid fa-address-card w-5 text-center"></i> Registration
+            </a>
+            <a href="/grooming" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-scissors w-5 text-center"></i> Grooming
+            </a>
+            <a href="/veterinary" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-user-doctor w-5 text-center"></i> Veterinary
+            </a>
+            <a href="/billingdaycare" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-wallet w-5 text-center"></i> Billing & Daycare
+            </a>
+        </nav>
+    </div>
+
+    <div class="flex-1 p-8 overflow-y-auto">
+        <header class="mb-8">
+            <h1 class="text-3xl font-extrabold text-slate-900">Pet Registration Counter</h1>
+            <p class="text-slate-500">FCFS Queuing Pipeline with Static SJF Routing Previews.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                <form th:action="@{/save-registration}" th:object="${newPet}" method="POST" class="space-y-5">
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Pet Name</label>
+                            <input type="text" th:field="*{petName}" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Owner Name</label>
+                            <input type="text" th:field="*{ownerName}" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-emerald-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Species</label>
+                            <select th:field="*{species}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl">
+                                <option value="Dog">Dog</option>
+                                <option value="Cat">Cat</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Age</label>
+                            <input type="number" th:field="*{age}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Contact</label>
+                            <input type="text" th:field="*{contact}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Service Required</label>
+                        <select id="serviceSelect" th:field="*{serviceRequired}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-emerald-500">
+                            <option value="Grooming">Grooming Only (10s)</option>
+                            <option value="Veterinary">Veterinary Only (8s)</option>
+                            <option value="Both">Both — Grooming + Veterinary (SJF Triggered)</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 text-white rounded-2xl p-5 space-y-4">
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-800 pb-2 flex justify-between">
+                            <span><i class="fa-solid fa-shuffle text-emerald-400 mr-2"></i>SJF Execution Pipeline Preview</span>
+                            <span class="text-emerald-400 text-[10px]" id="sjfTriggerLabel">Only Active on "Both"</span>
+                        </div>
+                        <div id="pipelineContainer" class="flex items-center gap-3 text-xs"></div>
+                        <div class="text-xs text-slate-400 pt-2 border-t border-slate-800 flex justify-between items-center">
+                            <span>Total Processing Time:</span>
+                            <span class="text-sm font-bold text-white"><span id="totalTimeLabel" class="text-emerald-400">20</span>s</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold transition cursor-pointer">
+                        Complete Check-In Registration
+                    </button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                <div>
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-bold text-slate-800">
+                            <i class="fa-solid fa-list-ol mr-2 text-slate-600"></i>Active Line (FCFS)
+                        </h2>
+                        <span class="text-[10px] bg-slate-100 px-2 py-1 text-slate-400 rounded-md uppercase font-bold">Top 5 Records</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div th:each="pet : ${registrations}" class="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm uppercase" th:text="${#strings.substring(pet.petName,0,1)}">P</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm" th:text="${pet.petName}">Luna</h4>
+                                    <p class="text-xs text-slate-400" th:text="${pet.ownerName}">Owner Name</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-600" th:text="${pet.serviceRequired}">Both</span>
+                                <p class="text-[10px] text-slate-400 mt-1">
+                                    <i class="fa-regular fa-clock"></i> <span th:text="${pet.processingTime}"></span>s
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                    <a href="/history" class="block w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold text-center text-sm transition">
+                        See More Logs
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const select = document.getElementById('serviceSelect');
+        const pipe = document.getElementById('pipelineContainer');
+        const timeLabel = document.getElementById('totalTimeLabel');
+        const triggerLabel = document.getElementById('sjfTriggerLabel');
+
+        function updateSJF() {
+            pipe.innerHTML = '';
+            let val = select.value;
+            let billing = {name: 'Billing', time: 2, color: 'bg-slate-800 border-slate-700'};
+            let vet = {name: 'Veterinary', time: 8, color: 'bg-amber-600 border-amber-500'};
+            let groom = {name: 'Grooming', time: 10, color: 'bg-rose-600 border-rose-500'};
+            
+            let arr = [];
+            if(val === 'Grooming') { 
+                arr = [billing, groom]; 
+                triggerLabel.innerText = "Standard Queue"; 
+            } else if(val === 'Veterinary') { 
+                arr = [billing, vet]; 
+                triggerLabel.innerText = "Standard Queue"; 
+            } else { 
+                // Automatically sorts shortest job first (2s -> 8s -> 10s)
+                arr = [billing, vet, groom]; 
+                triggerLabel.innerText = "SJF ALGORITHM ACTIVE ★";
+            }
+            
+            let total = 0;
+            arr.forEach((t, i) => {
+                total += t.time;
+                let div = document.createElement('div');
+                div.className = `px-3 py-1.5 text-white rounded-lg border ${t.color}`;
+                div.innerText = `${t.name} (${t.time}s)`;
+                pipe.appendChild(div);
+                
+                if(i < arr.length - 1) {
+                    let arrow = document.createElement('span');
+                    arrow.className = 'text-slate-400 font-bold mx-1';
+                    arrow.innerText = '➔';
+                    pipe.appendChild(arrow);
+                }
+            });
+            timeLabel.innerText = total;
+        }
+        
+        select.addEventListener('change', updateSJF);
+        window.addEventListener('DOMContentLoaded', updateSJF);
+    </script>
+</body>
+</html>

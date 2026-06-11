@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>VitalPaw OS - Financials & Daycare</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/js/core-api.js"></script>
+</head>
+<body class="bg-slate-50 flex min-h-screen font-sans">
+
+    <div class="w-64 bg-slate-900 text-white flex flex-col p-4 border-r border-slate-800">
+        <div class="flex items-center gap-3 px-2 py-4 border-b border-slate-800 mb-6">
+            <div class="bg-emerald-500 p-2 rounded-xl">
+                <i class="fa-solid fa-paw text-xl text-white"></i>
+            </div>
+            <span class="font-bold text-lg tracking-wide">VitalPaw OS</span>
+        </div>
+        <nav class="space-y-2 flex-1">
+            <a href="/dashboard" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i> Main Dashboard
+            </a>
+            <a href="/registration" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-address-card w-5 text-center"></i> Registration
+            </a>
+            <a href="/grooming" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-scissors w-5 text-center"></i> Grooming
+            </a>
+            <a href="/veterinary" class="flex items-center gap-4 px-3 py-3 rounded-xl hover:bg-slate-800 text-slate-400 transition">
+                <i class="fa-solid fa-user-doctor w-5 text-center"></i> Veterinary
+            </a>
+            <a href="/billingdaycare" class="flex items-center gap-4 px-3 py-3 rounded-xl bg-emerald-600 text-white font-medium shadow-md shadow-emerald-900/20">
+                <i class="fa-solid fa-wallet w-5 text-center"></i> Billing & Daycare
+            </a>
+        </nav>
+        <div class="text-[10px] text-slate-500 font-mono text-center pt-4 border-t border-slate-800">
+            V1.0.0 - OS Core Simulation
+        </div>
+    </div>
+
+    <div class="flex-1 p-8 overflow-y-auto">
+        
+        <div class="flex justify-between items-center mb-8 bg-white p-3 rounded-2xl border border-slate-200/60 shadow-xs">
+            <div class="flex gap-2">
+                <button id="tabBillingBtn" onclick="switchBillingSection('BILLING')" class="flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-900 text-white shadow-xs">
+                    <i class="fa-solid fa-file-invoice-dollar"></i> Billing Counter Counter
+                </button>
+                <button id="tabDaycareBtn" onclick="switchBillingSection('DAYCARE')" class="flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200">
+                    <i class="fa-solid fa-house-chimney-window"></i> Daycare Arena
+                </button>
+            </div>
+            <div class="bg-emerald-950 text-emerald-400 font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg border border-emerald-800/80 flex items-center gap-2">
+                <i class="fa-solid fa-rotate animate-spin text-emerald-500"></i> Round Robin Quantum: 5s Lock
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <div class="lg:col-span-8 space-y-6">
+                
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+                    <h3 id="formTitleText" class="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-square-plus text-emerald-600"></i> Generate Checkout Invoice
+                    </h3>
+                    <form id="billingForm" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 font-mono">Pet Name</label>
+                                <input type="text" id="bPetName" required placeholder="e.g., Sparky" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:bg-white text-sm transition">
+                            </div>
+                            <div>
+                                <label id="dynamicInputLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 font-mono">Total Amount due ($)</label>
+                                <input type="number" id="bNumericField" required placeholder="e.g., 150" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:bg-white text-sm transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 font-mono">Simulated Processing Burst Time (Seconds)</label>
+                            <input type="number" id="bBurstTime" required min="1" max="60" placeholder="Enter total duration needed (e.g., 12)" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-500 focus:bg-white font-mono transition">
+                        </div>
+
+                        <button type="submit" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-sm font-bold transition cursor-pointer">
+                            Push to Round Robin Queue
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+                    <h3 id="tableTitleText" class="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-rectangle-list text-slate-500"></i> Active Billing Processing Queue
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-100 text-slate-400 text-xs font-mono pb-2">
+                                    <th class="pb-2.5">Pet Name</th>
+                                    <th id="tableDynamicHead" class="pb-2.5">Amount</th>
+                                    <th class="pb-2.5">Initial Burst</th>
+                                    <th class="pb-2.5 text-rose-500">Remaining Time</th>
+                                    <th class="pb-2.5 text-right">Cycle Trigger</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rrQueueTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-4 space-y-6">
+                
+                <div class="bg-slate-950 text-slate-100 p-6 rounded-2xl border border-slate-800 shadow-md">
+                    <div class="flex justify-between items-center border-b border-slate-800/60 pb-3 mb-4">
+                        <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-microchip text-emerald-400"></i> Quantum Time-Slice Engine
+                        </h3>
+                        <span class="text-[9px] bg-blue-950 text-blue-400 font-mono px-2 py-0.5 rounded font-bold uppercase tracking-wider">RR Simulation</span>
+                    </div>
+
+                    <div id="rrProcessorTerminal" class="py-10 text-center text-xs text-slate-500 border border-dashed border-slate-800 rounded-xl font-mono">
+                        <i class="fa-solid fa-terminal block text-xl mb-2 text-slate-700"></i>
+                        Engine Idle.<br>Trigger a time-slice using 'Run Quantum' button.
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+                    <h3 id="archiveTitleText" class="font-bold text-slate-400 text-xs uppercase tracking-wider font-mono mb-3 flex items-center gap-1.5">
+                        <i class="fa-solid fa-receipt"></i> Paid Invoices Log
+                    </h3>
+                    <div id="archiveBillingLogs" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                        </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Dedicated queues for Billing and Daycare elements mapping
+        let billingQueue = [];
+        let daycareQueue = [];
+        let completedArchives = [];
+        
+        let currentSection = 'BILLING'; // Global switch flag anchor state
+        let isEngineRunning = false;   // Lock semaphore preventing simultaneous double clicks
+
+        const form = document.getElementById('billingForm');
+        const tableBody = document.getElementById('rrQueueTableBody');
+        const terminal = document.getElementById('rrProcessorTerminal');
+        const archiveBox = document.getElementById('archiveBillingLogs');
+
+        // Form Submission Processor Logic
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let petName = document.getElementById('bPetName').value;
+            let numericVal = document.getElementById('bNumericField').value;
+            let burstSecs = parseInt(document.getElementById('bBurstTime').value);
+
+            let newRRNode = {
+                id: Date.now(),
+                petName: petName,
+                metaValue: numericVal,
+                initialBurst: burstSecs,
+                remainingTime: burstSecs,
+                section: currentSection
+            };
+
+            if(currentSection === 'BILLING') {
+                billingQueue.push(newRRNode);
+            } else {
+                daycareQueue.push(newRRNode);
+            }
+
+            form.reset();
+            renderRRLayout();
+        });
+
+        // Tab Views Toggle Management Switching Engine Layout
+        function switchBillingSection(targetSection) {
+            if(isEngineRunning) {
+                alert("Cannot switch sections while the Round Robin Quantum Time-Slice Engine is actively spinning!");
+                return;
+            }
+            currentSection = targetSection;
+
+            const billBtn = document.getElementById('tabBillingBtn');
+            const dayBtn = document.getElementById('tabDaycareBtn');
+            const formTitle = document.getElementById('formTitleText');
+            const tableTitle = document.getElementById('tableTitleText');
+            const archiveTitle = document.getElementById('archiveTitleText');
+            const dynamicLabel = document.getElementById('dynamicInputLabel');
+            const dynamicInput = document.getElementById('bNumericField');
+            const tableDynamicHead = document.getElementById('tableDynamicHead');
+
+            if(targetSection === 'BILLING') {
+                billBtn.className = "flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-900 text-white shadow-xs";
+                dayBtn.className = "flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200";
+                
+                formTitle.innerHTML = `<i class="fa-solid fa-square-plus text-emerald-600"></i> Generate Checkout Invoice`;
+                tableTitle.innerHTML = `<i class="fa-solid fa-rectangle-list text-slate-500"></i> Active Billing Processing Queue`;
+                archiveTitle.innerHTML = `<i class="fa-solid fa-receipt"></i> Paid Invoices Log`;
+                dynamicLabel.innerText = "Total Amount due ($)";
+                dynamicInput.placeholder = "e.g., 150";
+                tableDynamicHead.innerText = "Amount";
+            } else {
+                dayBtn.className = "flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-900 text-white shadow-xs";
+                billBtn.className = "flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200";
+                
+                formTitle.innerHTML = `<i class="fa-solid fa-square-plus text-blue-600"></i> Register Daycare Arena Stay`;
+                tableTitle.innerHTML = `<i class="fa-solid fa-children text-slate-500"></i> Daycare Active Playing Rings Line`;
+                archiveTitle.innerHTML = `<i class="fa-solid fa-house-lock"></i> Daycare Stay Checkout Logs`;
+                dynamicLabel.innerText = "Assigned Cabin/Room Number";
+                dynamicInput.placeholder = "e.g., Cabin 4B";
+                tableDynamicHead.innerText = "Room Block";
+            }
+            form.reset();
+            renderRRLayout();
+        }
+
+        // Render Active Table Grid Arrays onto UI Frame
+        function renderRRLayout() {
+            tableBody.innerHTML = '';
+            let targetArray = (currentSection === 'BILLING') ? billingQueue : daycareQueue;
+
+            if(targetArray.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-slate-400 font-mono text-xs italic"><i class="fa-solid fa-folder-open block text-lg mb-1.5 text-slate-300"></i> Ready queue is currently empty. No processes buffered.</td></tr>`;
+            } else {
+                targetArray.forEach((item, index) => {
+                    let row = document.createElement('tr');
+                    row.className = "hover:bg-slate-50/50 transition font-mono text-xs";
+                    
+                    // Only the first item in the queue can be executed (Round Robin rule)
+                    let actionButtonMarkup = (index === 0) 
+                        ? `<button onclick="fireRoundRobinQuantum()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition font-sans shadow-xs cursor-pointer">Run Quantum</button>`
+                        : `<span class="text-[10px] text-slate-400 italic font-sans">Waiting Turn</span>`;
+
+                    row.innerHTML = `
+                        <td class="py-3 font-bold text-slate-800 font-sans text-sm">${item.petName}</td>
+                        <td class="py-3 text-slate-600 font-semibold">${currentSection === 'BILLING' ? '$' : ''}${item.metaValue}</td>
+                        <td class="py-3 text-slate-400">${item.initialBurst}s</td>
+                        <td class="py-3 text-rose-600 font-bold">${item.remainingTime}s</td>
+                        <td class="py-3 text-right">${actionButtonMarkup}</td>`;
+                    tableBody.appendChild(row);
+                });
+            }
+
+            // Render Archives Bucket List Frame Container View
+            archiveBox.innerHTML = '';
+            let filteredArchives = completedArchives.filter(x => x.section === currentSection);
+            if(filteredArchives.length === 0) {
+                archiveBox.innerHTML = `<p class="text-center text-[11px] text-slate-400 italic py-4 font-mono">No finalized archives recorded yet.</p>`;
+            } else {
+                filteredArchives.forEach((log) => {
+                    let pill = document.createElement('div');
+                    pill.className = "flex justify-between items-center p-2.5 bg-slate-50 border border-slate-100 rounded-xl text-xs";
+                    
+                    let metaDescription = currentSection === 'BILLING' ? `Paid: $${log.metaValue}` : `Room: ${log.metaValue}`;
+                    pill.innerHTML = `<div><p class="font-bold text-slate-800">${log.petName}</p><span class="text-[10px] text-slate-400 font-mono">${metaDescription} | Total: ${log.initialBurst}s</span></div><span class="text-[10px] bg-emerald-50 text-emerald-600 border border-emerald-100 px-2 font-mono font-bold py-0.5 rounded-sm">Released ✓</span>`;
+                    archiveBox.appendChild(pill);
+                });
+            }
+        }
+
+        // CRITICAL COMPLEX PIECE: ROUND ROBIN ALGORITHM SIMULATION ENGINE (Quantum = 5 seconds)
+        function fireRoundRobinQuantum() {
+            let targetArray = (currentSection === 'BILLING') ? billingQueue : daycareQueue;
+            if(targetArray.length === 0 || isEngineRunning) return;
+
+            isEngineRunning = true;
+            // Fetch first item in FIFO/Ready line rotation array structure
+            let currentTask = targetArray[0];
+            
+            // Core Algorithm parameters calculation rules
+            const TIME_QUANTUM = 5;
+            let currentSliceDuration = Math.min(currentTask.remainingTime, TIME_QUANTUM);
+            let timeCountdown = currentSliceDuration;
+
+            function refreshTerminalUI() {
+                terminal.innerHTML = `
+                    <div class="text-left space-y-3 font-mono">
+                        <div class="flex justify-between text-slate-400 text-xs border-b border-slate-800/80 pb-1.5 font-bold">
+                            <span>Executing: <strong class="text-white">${currentTask.petName}</strong></span>
+                            <span class="text-emerald-400 animate-pulse font-bold">QUANTUM ACTIVE</span>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 text-center">
+                            <span class="text-3xl font-black text-emerald-400 tracking-wider">${timeCountdown}s</span>
+                            <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Quantum Time Slice Left</p>
+                        </div>
+                        <div class="text-[11px] space-y-1 bg-slate-900/30 p-2 rounded-lg border border-slate-900">
+                            <div class="flex justify-between text-slate-400"><span>Task Total Remaining:</span> <span class="text-rose-400 font-bold">${currentTask.remainingTime}s</span></div>
+                            <div class="flex justify-between text-slate-500 text-[10px]"><span>Next Target Quantum:</span> <span>${TIME_QUANTUM}s Limit Max</span></div>
+                        </div>
+                    </div>`;
+            }
+
+            refreshTerminalUI();
+
+            let intervalEngineLoop = setInterval(() => {
+                timeCountdown--;
+                currentTask.remainingTime--;
+                
+                if(timeCountdown <= 0 || currentTask.remainingTime <= 0) {
+                    clearInterval(intervalEngineLoop);
+                    
+                    // Shift out the item from front of queue list arrays block frames
+                    targetArray.shift();
+
+                    if(currentTask.remainingTime <= 0) {
+                        // Task fully executed to 0s! Push straight into deep archives log
+                        completedArchives.unshift(currentTask);
+                        terminal.innerHTML = `
+                            <div class="text-center py-4 text-emerald-400 font-mono">
+                                <i class="fa-solid fa-circle-check text-2xl mb-1.5 animate-bounce"></i>
+                                <p class="font-bold text-sm">${currentTask.petName} Processed!</p>
+                                <span class="text-[10px] text-slate-500">Completely cleared from CPU stack state.</span>
+                            </div>`;
+                    } else {
+                        // Task still needs processing time! CONTEXT SWITCH -> Push back to the end of array queue
+                        targetArray.push(currentTask);
+                        terminal.innerHTML = `
+                            <div class="text-center py-4 text-amber-400 font-mono">
+                                <i class="fa-solid fa-arrows-spin text-2xl mb-1.5 animate-spin"></i>
+                                <p class="font-bold text-sm">Quantum Expired!</p>
+                                <span class="text-[10px] text-slate-400">Context Switch: ${currentTask.petName} shifted to tail end.</span>
+                            </div>`;
+                    }
+
+                    // Release semaphore flag status lock parameters
+                    setTimeout(() => {
+                        isEngineRunning = false;
+                        terminal.innerHTML = `
+                            <i class="fa-solid fa-terminal block text-xl mb-2 text-slate-700"></i>
+                            Engine Idle.<br>Trigger a time-slice using 'Run Quantum' button.`;
+                        renderRRLayout();
+                    }, 2000);
+
+                    renderRRLayout();
+                } else {
+                    refreshTerminalUI();
+                    renderRRLayout(); // Keeps the main tables rendering counter matching live countdown changes!
+                }
+            }, 1000);
+        }
+
+        // Initial Launch Boot Execution trigger setup parameters
+        window.addEventListener('DOMContentLoaded', () => {
+            renderRRLayout();
+        });
+    </script>
+</body>
+</html>
